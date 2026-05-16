@@ -26,14 +26,14 @@ object paqueteDeLadrillos {
     method cantidadDeLadrillos(unaCantidad){ cantidadDeLadrillos = unaCantidad}
     method cantidadDeLadrillos() = cantidadDeLadrillos
 
-    method peso() = cantidadDeLadrillos * 2
+    method peso() = cantidadDeLadrillos * 2  //method peso() { return ladrillo * 2 }
     method peligrosidad() = 2
 }
 
 object arenAGrenal {
-    var peso = 0 
-
-    method peso(unPeso){ peso = unPeso}
+    var peso = 0                             // var preoperty peso = 0
+                                             // method peso(unPeso){ peso = unPeso}
+    method peso(unPeso){ peso = unPeso}      // method peso(){ return peso }
     method peso() = peso
     method peligrosidad() = 1  
 }
@@ -58,9 +58,9 @@ object bateriaAntiaerea {
 }
 
 object contenedorPortuario {
-    const cosasEnContenedor = []
-
-    method agregarCosas(unaCosa){ cosasEnContenedor.add(unaCosa)}
+    const cosasEnContenedor = []                                                  // var cosas = []
+                                                                                  // method agregarCosas(unaCosa)
+    method agregarCosas(unaCosa){ cosasEnContenedor.add(unaCosa)}                 // method sacarCosas(unaCosa){ cosa.remove(unaCosa)} 
     method peso() = 100 + cosasEnContenedor.sum({ cosa => cosa.peso()})  
 
     method peligrosidad(){ 
